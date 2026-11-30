@@ -1,0 +1,13 @@
+
+{
+  "name": "wanderlust-travel-website",
+  "version": "1.0.0",
+  "description": "A modern travel and tourism website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
