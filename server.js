@@ -21,7 +21,7 @@ app.use((req, res, next) => {
 });
 
 app.use(express.json());
-app.use(express.static(__dirname));
+
 
 app.get("/api", (req, res) => {
   res.json({
@@ -48,7 +48,7 @@ app.post("/api/enquiries", (req, res) => {
 });
 
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
+  res.send("Wanderlust Travel Website Backend is Running!");
 });
 
 app.listen(PORT, () => {
