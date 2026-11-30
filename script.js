@@ -22,11 +22,42 @@ function searchPlaces() {
 }
 
 document.getElementById("contactForm")
-  .addEventListener("submit", function(event) {
+  .addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    document.getElementById("message").textContent =
-      "Thank you! Your travel enquiry has been received.";
+    const formData = new FormData(this);
 
-    this.reset();
+    const enquiry = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      message: formData.get("message")
+    };
+
+    try {
+      const response = await fetch(
+        "https://wanderlust-travel-website-t12x.onrender.com/api/enquiries",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(enquiry)
+        }
+      );
+
+      const result = await response.json();
+
+      document.getElementById("message").textContent =
+        result.message;
+
+      if (response.ok) {
+        this.reset();
+      }
+    } catch (error) {
+      document.getElementById("message").textContent =
+        "Sorry, something went wrong. Please try again.";
+    }
   });
+
+
+
